@@ -58,6 +58,7 @@ describe(
       expect(response).toEqual({
         AuthenticationResult: {
           AccessToken: expect.any(String),
+          ExpiresIn: expect.any(Number),
           IdToken: expect.any(String),
           RefreshToken: expect.any(String),
         },

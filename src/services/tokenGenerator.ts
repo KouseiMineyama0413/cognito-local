@@ -88,6 +88,7 @@ export interface Tokens {
   readonly AccessToken: string;
   readonly IdToken: string;
   readonly RefreshToken: string;
+  readonly ExpiresIn: number;
 }
 
 export interface TokenGenerator {
@@ -124,6 +125,24 @@ const formatExpiration = (
   assertUnitAnyCase(unit);
 
   return `${duration}${unit}`;
+};
+
+const UNIT_TO_SECONDS: Record<string, number> = {
+  seconds: 1,
+  minutes: 60,
+  hours: 3600,
+  days: 86400,
+};
+
+const expiresInSeconds = (
+  duration: number | undefined,
+  unit: TimeUnitsType,
+  fallbackSeconds: number,
+): number => {
+  if (duration === undefined) {
+    return fallbackSeconds;
+  }
+  return duration * (UNIT_TO_SECONDS[unit] ?? 3600);
 };
 
 export class JwtTokenGenerator implements TokenGenerator {
@@ -210,13 +229,16 @@ export class JwtTokenGenerator implements TokenGenerator {
 
     const issuer = `${this.tokenConfig.IssuerDomain}/${userPoolClient.UserPoolId}`;
 
+    const accessTokenUnit =
+      userPoolClient.TokenValidityUnits?.AccessToken ?? "hours";
+
     return {
       AccessToken: jwt.sign(accessToken, PrivateKey.pem, {
         algorithm: "RS256",
         issuer,
         expiresIn: formatExpiration(
           userPoolClient.AccessTokenValidity,
-          userPoolClient.TokenValidityUnits?.AccessToken ?? "hours",
+          accessTokenUnit,
           "24h",
         ),
         keyid: "CognitoLocal",
@@ -251,6 +273,11 @@ export class JwtTokenGenerator implements TokenGenerator {
             "7d",
           ),
         } satisfies SignOptions,
+      ),
+      ExpiresIn: expiresInSeconds(
+        userPoolClient.AccessTokenValidity,
+        accessTokenUnit,
+        86400,
       ),
     };
   }
