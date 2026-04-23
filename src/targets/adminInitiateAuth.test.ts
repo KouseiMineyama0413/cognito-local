@@ -41,6 +41,7 @@ describe("AdminInitiateAuth target", () => {
       AccessToken: "access",
       IdToken: "id",
       RefreshToken: "refresh",
+      ExpiresIn: 3600,
     });
 
     const existingUser = TDB.user();
@@ -70,6 +71,7 @@ describe("AdminInitiateAuth target", () => {
     expect(response.AuthenticationResult?.AccessToken).toEqual("access");
     expect(response.AuthenticationResult?.IdToken).toEqual("id");
     expect(response.AuthenticationResult?.RefreshToken).toEqual("refresh");
+    expect(response.AuthenticationResult?.ExpiresIn).toEqual(3600);
 
     expect(mockTokenGenerator.generate).toHaveBeenCalledWith(
       TestContext,
@@ -88,6 +90,7 @@ describe("AdminInitiateAuth target", () => {
       AccessToken: "access",
       IdToken: "id",
       RefreshToken: "refresh",
+      ExpiresIn: 3600,
     });
 
     const existingUser = TDB.user({
@@ -117,6 +120,7 @@ describe("AdminInitiateAuth target", () => {
 
     expect(response.AuthenticationResult?.AccessToken).toEqual("access");
     expect(response.AuthenticationResult?.IdToken).toEqual("id");
+    expect(response.AuthenticationResult?.ExpiresIn).toEqual(3600);
 
     // does not return a refresh token as part of a refresh token flow
     expect(response.AuthenticationResult?.RefreshToken).not.toBeDefined();

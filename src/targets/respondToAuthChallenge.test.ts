@@ -155,6 +155,7 @@ describe("RespondToAuthChallenge target", () => {
           AccessToken: "access",
           IdToken: "id",
           RefreshToken: "refresh",
+          ExpiresIn: 3600,
         });
         mockUserPoolService.listUserGroupMembership.mockResolvedValue([]);
 
@@ -176,6 +177,7 @@ describe("RespondToAuthChallenge target", () => {
         expect(output.AuthenticationResult?.AccessToken).toEqual("access");
         expect(output.AuthenticationResult?.IdToken).toEqual("id");
         expect(output.AuthenticationResult?.RefreshToken).toEqual("refresh");
+        expect(output.AuthenticationResult?.ExpiresIn).toEqual(3600);
 
         expect(mockTokenGenerator.generate).toHaveBeenCalledWith(
           TestContext,
@@ -292,6 +294,7 @@ describe("RespondToAuthChallenge target", () => {
         AccessToken: "access",
         IdToken: "id",
         RefreshToken: "refresh",
+        ExpiresIn: 3600,
       });
       mockUserPoolService.listUserGroupMembership.mockResolvedValue([]);
 
@@ -313,6 +316,7 @@ describe("RespondToAuthChallenge target", () => {
       expect(output.AuthenticationResult?.AccessToken).toEqual("access");
       expect(output.AuthenticationResult?.IdToken).toEqual("id");
       expect(output.AuthenticationResult?.RefreshToken).toEqual("refresh");
+      expect(output.AuthenticationResult?.ExpiresIn).toEqual(3600);
 
       expect(mockTokenGenerator.generate).toHaveBeenCalledWith(
         TestContext,
@@ -368,6 +372,7 @@ describe("RespondToAuthChallenge target", () => {
         AccessToken: "a",
         IdToken: "i",
         RefreshToken: "r",
+        ExpiresIn: 3600,
       });
       const result = await respondToAuthChallenge(TestContext, {
         ClientId: userPoolClient.ClientId,

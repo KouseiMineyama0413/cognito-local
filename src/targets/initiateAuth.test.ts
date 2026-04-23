@@ -111,6 +111,7 @@ describe("InitiateAuth target", () => {
             AccessToken: "access",
             IdToken: "id",
             RefreshToken: "refresh",
+            ExpiresIn: 3600,
           });
 
           const user = TDB.user();
@@ -373,6 +374,7 @@ describe("InitiateAuth target", () => {
               AccessToken: "access",
               IdToken: "id",
               RefreshToken: "refresh",
+              ExpiresIn: 3600,
             });
             mockUserPoolService.listUserGroupMembership.mockResolvedValue([]);
 
@@ -395,6 +397,7 @@ describe("InitiateAuth target", () => {
             expect(output.AuthenticationResult?.RefreshToken).toEqual(
               "refresh",
             );
+            expect(output.AuthenticationResult?.ExpiresIn).toEqual(3600);
 
             expect(mockTokenGenerator.generate).toHaveBeenCalledWith(
               TestContext,
@@ -530,6 +533,7 @@ describe("InitiateAuth target", () => {
             AccessToken: "access",
             IdToken: "id",
             RefreshToken: "refresh",
+            ExpiresIn: 3600,
           });
           mockUserPoolService.listUserGroupMembership.mockResolvedValue([]);
 
@@ -550,6 +554,7 @@ describe("InitiateAuth target", () => {
           expect(output.AuthenticationResult?.AccessToken).toEqual("access");
           expect(output.AuthenticationResult?.IdToken).toEqual("id");
           expect(output.AuthenticationResult?.RefreshToken).toEqual("refresh");
+          expect(output.AuthenticationResult?.ExpiresIn).toEqual(3600);
 
           expect(mockTokenGenerator.generate).toHaveBeenCalledWith(
             TestContext,
@@ -567,6 +572,7 @@ describe("InitiateAuth target", () => {
               AccessToken: "access",
               IdToken: "id",
               RefreshToken: "refresh",
+              ExpiresIn: 3600,
             });
 
             mockTriggers.enabled.mockImplementation(
@@ -658,6 +664,7 @@ describe("InitiateAuth target", () => {
         AccessToken: "access",
         IdToken: "id",
         RefreshToken: "refresh",
+        ExpiresIn: 3600,
       });
 
       const existingUser = TDB.user({
@@ -680,6 +687,7 @@ describe("InitiateAuth target", () => {
 
       expect(response.AuthenticationResult?.AccessToken).toEqual("access");
       expect(response.AuthenticationResult?.IdToken).toEqual("id");
+      expect(response.AuthenticationResult?.ExpiresIn).toEqual(3600);
 
       // does not return a refresh token as part of a refresh token flow
       expect(response.AuthenticationResult?.RefreshToken).not.toBeDefined();
